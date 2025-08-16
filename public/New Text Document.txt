@@ -1,0 +1,168 @@
+<section className="min-h-screen bg-background text-base p-6">
+        <div className="max-w-7xl mx-auto text-center">
+          <h1 className="text-4xl font-bold text-text-base">
+            Build Your Portfolio with Drag-and-Drop
+          </h1>
+          <p className="text-muted mt-2">
+            Drag components below and drop them to build your own portfolio.
+          </p>
+        </div>
+
+        <DndContext onDragEnd={handleDragEnd}>
+          <div className="grid grid-cols-2 gap-4 mt-10">
+            <div className="p-4 bg-surface border border-border rounded-xl">
+              <h2 className="text-xl font-semibold mb-4">Components</h2>
+              <DraggableComponent id="card-1">
+                <div className="p-4 bg-primary text-white rounded-md shadow">
+                  ✨ Profile Card
+                </div>
+              </DraggableComponent>
+              <DraggableComponent id="card-2">
+                <div className="p-4 bg-primary text-white rounded-md shadow">
+                  📄 Resume Section
+                </div>
+              </DraggableComponent>
+            </div>
+
+            <DropCanvas />
+          </div>
+        </DndContext>
+      </section>
+      {/* Hero Section */}
+      <section className="bg-background min-h-screen text-white px-6 py-16">
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="text-sm text-muted mb-2">🚀 Portfolio Builder</p>
+          <h1 className="text-4xl font-bold mb-4">
+            Build Your Portfolio Visually
+          </h1>
+          <p className="text-base text-muted mb-8">
+            Drag and drop professional components to create your personal brand,
+            instantly.
+          </p>
+          <div className="flex justify-center gap-4">
+            <button className="bg-primary text-white px-6 py-2 rounded-xl">
+              Create Portfolio
+            </button>
+            <button className="bg-surface text-base border border-border px-6 py-2 rounded-xl">
+              Watch Demo
+            </button>
+          </div>
+        </div>
+      </section>
+      );
+      <section className="bg-surface py-20 px-6 text-base text-center">
+        <h2 className="text-3xl font-bold mb-4">Unified Dashboard</h2>
+        <p className="text-muted max-w-xl mx-auto">
+          View your real-time portfolio, currency exchanges, and transactions in
+          one powerful dashboard.
+        </p>
+        <div className="mt-12 flex justify-center">
+          <img
+            src="/dash.jp"
+            alt="Dashboard"
+            className="rounded-xl shadow-2xl"
+          />
+        </div>
+      </section>
+
+      <section className="bg-background py-16 px-6 text-base">
+        <div className="flex flex-wrap items-center justify-center gap-10 opacity-70">
+          <img src="/logos/forbes.svg" className="h-8" />
+          <img src="/logos/techcrunch.svg" className="h-8" />
+          <img src="/logos/handelsblatt.svg" className="h-8" />
+          <img src="/logos/startupstash.svg" className="h-8" />
+        </div>
+      </section>
+
+      <section className="bg-surface py-20 px-6 text-base">
+        <h2 className="text-3xl font-bold text-center mb-10">Why Choose Us?</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="bg-background p-6 rounded-xl shadow hover:shadow-xl transition">
+            <h3 className="font-semibold text-xl mb-2">AI-Powered Budgeting</h3>
+            <p className="text-muted">
+              Optimize your spending and investments with intelligent financial
+              insights.
+            </p>
+          </div>
+          <div className="bg-background p-6 rounded-xl shadow hover:shadow-xl transition">
+            <h3 className="font-semibold text-xl mb-2">
+              Cross-Border Payments
+            </h3>
+            <p className="text-muted">
+              Send money globally in real-time with low fees and full
+              transparency.
+            </p>
+          </div>
+          <div className="bg-background p-6 rounded-xl shadow hover:shadow-xl transition">
+            <h3 className="font-semibold text-xl mb-2">Unified Asset View</h3>
+            <p className="text-muted">
+              Monitor all your wallets, banks, stocks, and crypto from one
+              secure dashboard.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-primary text-white text-center py-16 px-6">
+        <h2 className="text-3xl font-bold mb-4">
+          Start managing your money smarter
+        </h2>
+        <p className="max-w-xl mx-auto text-lg mb-6">
+          Join thousands already transforming their finances with us.
+        </p>
+        <button className="bg-white text-primary font-semibold px-8 py-3 rounded-lg hover:scale-105 transition">
+          Create Your Account
+        </button>
+      </section>
+
+      {/* Services Section */}
+      <div className="bg-zinc-50 py-16">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-3xl font-semibold text-center mb-12">
+            Our Services
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {[
+              {
+                title: "Portfolio Creation",
+                desc: "Design stunning personal or agency portfolios.",
+              },
+              {
+                title: "Web Development",
+                desc: "Custom built, fast and responsive websites.",
+              },
+              {
+                title: "SEO Optimization",
+                desc: "Boost ranking and performance on search engines.",
+              },
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="bg-white p-6 rounded-lg shadow-sm border hover:shadow-md transition"
+              >
+                <h3 className="font-bold text-xl mb-2">{item.title}</h3>
+                <p className="text-zinc-600 text-sm">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* CTA Section */}
+
+      <div className="bg-primary text-white py-16">
+        <div className="max-w-4xl mx-auto text-center px-6">
+          <h2 className="text-3xl font-semibold mb-4">
+            Ready to launch your online presence?
+          </h2>
+          <p className="mb-8 text-zinc-100">
+            Join hundreds of creators who trust Devfolio to showcase their work
+            online.
+          </p>
+          <Link to="/contact">
+            <button className="bg-white text-primary px-6 py-3 rounded-md font-medium hover:bg-zinc-100 transition">
+              Get Started
+            </button>
+          </Link>
+        </div>
+      </div>
+      
