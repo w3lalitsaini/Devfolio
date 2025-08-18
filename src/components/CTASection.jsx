@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import Button from "./Button"; // Adjust path as needed
+import Button from "./ui/Button";
 
 const CTASection = () => {
   const navigate = useNavigate();

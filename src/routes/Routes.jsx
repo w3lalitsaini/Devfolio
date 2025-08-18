@@ -3,12 +3,13 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Layout from "../layout/Layout";
 import ErrorPage from "../pages/ErrorPage";
 import Home from "../pages/Home";
-import Templates from "../pages/Templates";
 import Service  from "../pages/Service";
 import Pricing from "../pages/Pricing";
 import Contact from "../pages/Contact";
 import SignIn from "../pages/SignIn";
 import SignUp from "../pages/SignUp";
+import TemplatesPage from "../templates";
+import TemplateEditPage from "../templates/[id]";
 
 const router = createBrowserRouter([
   {
@@ -22,7 +23,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/templates",
-        element: <Templates />,
+        element: <TemplatesPage />,
+      },
+      {
+        path: "/create/:id",
+        element: <TemplateEditPage />,
       },
       {
         path: "/service",

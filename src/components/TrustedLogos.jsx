@@ -36,10 +36,10 @@ const TrustedLogos = () => {
         {/* Scrolling Logo Row */}
         <motion.div
           className="flex gap-20 whitespace-nowrap items-center"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+          animate={{ x: ["0%", "-200%"] }}
+          transition={{ repeat: Infinity, duration: 13, ease: "linear" }}
         >
-          {[...logos, ...logos].map((src, i) => (
+          {[...logos, ...logos, ...logos].map((src, i) => (
             <img
               key={i}
               src={src}
