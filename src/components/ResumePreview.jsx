@@ -1,8 +1,7 @@
 import React, { useRef, useState } from "react";
-import html2pdf from "html2pdf.js";
 import templates from "../data/templates";
 
-const ResumePreview = ({ resumeData }) => {
+const ResumePreview = ({ resumeData, templateId = "template1" }) => {
   const pdfRef = useRef();
 
   const [zoom, setZoom] = useState(1); // 1 = 100%
@@ -10,8 +9,9 @@ const ResumePreview = ({ resumeData }) => {
     const handleZoomIn = () => setZoom((prev) => Math.min(prev + 0.1, 1)); // max 200%
     const handleZoomOut = () => setZoom((prev) => Math.max(prev - 0.1, 0.3)); // min 50%
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const element = pdfRef.current;
+    const { default: html2pdf } = await import("html2pdf.js");
     html2pdf()
       .set({
         margin: 0,
@@ -68,7 +68,7 @@ const ResumePreview = ({ resumeData }) => {
       >
         <div
           ref={pdfRef}
-          className="w-[210mm] min-h-[297mm] p-10 bg-white text-black text-[12pt] font-sans leading-relaxed shadow mx-auto"
+          className={`resume-paper resume-${templateId} w-[210mm] min-h-[297mm] p-10 bg-white text-black text-[12pt] font-sans leading-relaxed shadow mx-auto`}
         >
           {/* Header */}
           <div className="border-b pb-3 mb-4">

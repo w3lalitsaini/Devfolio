@@ -1,7 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
-import Button from "./Button";
-import { LuLogIn } from "react-icons/lu";
 import { IoIosArrowDown } from "react-icons/io";
 import { FaWebflow } from "react-icons/fa6";
 import { MdImportContacts } from "react-icons/md";
@@ -107,7 +105,7 @@ const Navbar = () => {
                 </NavLink>
               </li>
               <li>
-                <Button iconStart={<LuLogIn size={16} />}>Sign In</Button>
+                <NavLink to="/signin" className="text-white text-sm" onClick={() => setIsMobileMenuOpen(false)}>Sign in</NavLink>
               </li>
             </ul>
           </motion.nav>
@@ -215,7 +213,7 @@ const Navbar = () => {
         </ul>
 
         <div className="flex gap-4 text-sm">
-          <Button iconStart={<LuLogIn size={16} />}>Sign In</Button>
+          <NavLink to="/signin" className="rounded-md bg-green-900 px-4 py-2 text-white text-sm ring ring-emerald-400 hover:bg-emerald-700">Sign in</NavLink>
         </div>
       </nav>
     </header>

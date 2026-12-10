@@ -6,8 +6,8 @@ import Home from "../pages/Home";
 import Service  from "../pages/Service";
 import Pricing from "../pages/Pricing";
 import Contact from "../pages/Contact";
-import SignIn from "../pages/SignIn";
-import SignUp from "../pages/SignUp";
+import AuthPage from "../pages/AuthPage";
+import Dashboard from "../pages/Dashboard";
 import TemplatesPage from "../templates";
 import TemplateEditPage from "../templates/[id]";
 
@@ -24,6 +24,10 @@ const router = createBrowserRouter([
       {
         path: "/templates",
         element: <TemplatesPage />,
+      },
+      {
+        path: "/dashboard",
+        element: <Dashboard />,
       },
       {
         path: "/create/:id",
@@ -45,11 +49,11 @@ const router = createBrowserRouter([
   },
   {
     path: "/signup",
-    element: <SignUp />,
+    element: <AuthPage mode="signup" />,
   },
   {
     path: "/signin",
-    element: <SignIn />,
+    element: <AuthPage mode="signin" />,
   },
 ]);
 

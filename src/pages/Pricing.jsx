@@ -1,7 +1,5 @@
-import React from "react";
+import { Link } from 'react-router-dom';
 
-const Pricing = () => {
-  return <div>Pricing</div>;
-};
-
-export default Pricing;
+export default function Pricing() {
+  return <main className="content-page"><p className="eyebrow">PLANS</p><h1>Start free. Grow when you need to.</h1><p className="page-lede">Build and export your portfolio without a credit card. Paid publishing options are coming soon.</p><div className="plan-grid"><article className="plan-card"><p className="eyebrow">FREE</p><h2>For getting started</h2><p className="plan-price">₹0 <span>/ forever</span></p><ul><li>Up to 3 saved portfolios</li><li>All current templates</li><li>PDF export</li></ul><Link className="primary-action" to="/signup">Create a free account</Link></article><article className="plan-card plan-card-muted"><p className="eyebrow">PRO · COMING SOON</p><h2>For your next step</h2><p className="plan-price">Coming soon</p><ul><li>Custom domain publishing</li><li>More saved portfolios</li><li>Portfolio analytics</li></ul><span className="field-note">We’ll share details before paid plans launch.</span></article></div></main>;
+}

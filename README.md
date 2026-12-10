@@ -1,12 +1,22 @@
-# React + Vite
+# Devfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Devfolio is a React portfolio editor with a Node.js, Express, and MongoDB API for accounts and saved drafts.
 
-Currently, two official plugins are available:
+## Frontend
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Requires Node.js 20 or newer.
 
-## Expanding the ESLint configuration
+```sh
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The Vite client calls the same origin at `/api` by default. For local API development, copy `.env.example` to `.env.local` and set `VITE_API_URL=http://localhost:5000`.
+
+## API
+
+See the [Devfolio backend repository](https://github.com/w3lalitsaini/Devfolio-backend) for local setup, API routes, environment variables, and Render deployment instructions. Deploy that repository and set `VITE_API_URL` to its HTTPS URL in the frontend deployment environment.
+
+## Current product scope
+
+Accounts, saved portfolios, four starter layouts, and PDF export are included. Payment processing, email verification/recovery, and hosted public portfolio URLs are not connected yet and are not advertised as available features.

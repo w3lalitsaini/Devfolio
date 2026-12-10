@@ -7,17 +7,17 @@ const templates = [
   {
     id: "template2",
     name: "Modern Minimal",
-    thumbnail: "/template-img/dark-v1.png",
+    thumbnail: "/template-img/dark-v2.png",
   },
   {
     id: "template3",
-    name: "Modern Minimal",
-    thumbnail: "/template-img/dark-v1.png",
+    name: "Editorial",
+    thumbnail: "/template-img/dark-v4.png",
   },
   {
     id: "template4",
-    name: "Modern Minimal",
-    thumbnail: "/template-img/dark-v1.png",
+    name: "Project Grid",
+    thumbnail: "/template-img/port-v3.png",
   },
 ];
 
