@@ -2,8 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 const TemplateCard = ({ id, name, thumbnail }) => {
-  const navigate = useNavigate();
-
   return (
     <Link to={`/create/${id}`} className="block cursor-pointer border rounded-lg overflow-hidden hover:shadow-xl transition">
       <img src={thumbnail} alt={name} className="w-full h-48 object-cover" />
