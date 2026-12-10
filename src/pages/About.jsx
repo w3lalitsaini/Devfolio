@@ -1,7 +1,3 @@
-import React from "react";
+import { Link } from 'react-router-dom';
 
-const About = () => {
-  return <div>About</div>;
-};
-
-export default About;
+export default function About(){return <main className="content-page policy-page"><p className="eyebrow">ABOUT DEVFOLIO</p><h1>Good work deserves a thoughtful introduction.</h1><p className="page-lede">Devfolio gives builders a calm place to shape project stories, publish a portfolio and prepare a resume—without starting from a blank page.</p><div className="about-values"><article><span>01</span><h2>Make the work legible</h2><p>Show the context, your contribution and the outcome so a reader can understand what changed.</p></article><article><span>02</span><h2>Keep authorship human</h2><p>Practical prompts help you find the story. The facts, voice and decisions stay yours.</p></article><article><span>03</span><h2>Share on your terms</h2><p>Draft privately, preview the result and publish only when you are ready.</p></article></div><Link className="primary-action" to="/templates">Explore the examples ↗</Link></main>}

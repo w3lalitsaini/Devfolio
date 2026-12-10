@@ -14,6 +14,8 @@ import PublicPortfolio from "../pages/PublicPortfolio";
 import Admin from "../pages/Admin";
 import TemplatesPage from "../templates";
 import TemplateEditPage from "../templates/[id]";
+import About from "../pages/About";
+import { PolicyPage } from "../pages/Policies";
 
 const router = createBrowserRouter([
   {
@@ -54,6 +56,11 @@ const router = createBrowserRouter([
         path: "/contact",
         element: <Contact />,
       },
+      { path: "/about", element: <About /> },
+      { path: "/privacy", element: <PolicyPage page="privacy" /> },
+      { path: "/terms", element: <PolicyPage page="terms" /> },
+      { path: "/cookies", element: <PolicyPage page="cookies" /> },
+      { path: "/faq", element: <PolicyPage page="faq" /> },
     ],
   },
   { path: "/p/:slug", element: <PublicPortfolio /> },
