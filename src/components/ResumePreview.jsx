@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import templates from "../data/templates";
+import { safeExternalUrl } from "../lib/safeUrl";
 
 const ResumePreview = ({ resumeData, templateId = "template1" }) => {
   const pdfRef = useRef();
@@ -82,6 +83,7 @@ const ResumePreview = ({ resumeData, templateId = "template1" }) => {
         >
           {/* Header */}
           <div className="border-b pb-3 mb-4">
+            {personalInfo.photo && <img className="resume-profile-photo" src={personalInfo.photo} crossOrigin="anonymous" alt={`${personalInfo.name || 'Profile'} portrait`} />}
             <h1 className="text-3xl font-bold uppercase tracking-wide">
               {personalInfo.name}
             </h1>
@@ -162,9 +164,10 @@ const ResumePreview = ({ resumeData, templateId = "template1" }) => {
               {projects.map((proj, idx) => (
                 <div key={idx} className="mb-2">
                   <p className="font-semibold">{proj.title}</p>
-                  {proj.link && (
+                  {proj.image && <img className="resume-project-image" src={proj.image} crossOrigin="anonymous" alt={`${proj.title} project preview`} />}
+                  {safeExternalUrl(proj.link) && (
                     <a
-                      href={proj.link}
+                      href={safeExternalUrl(proj.link)}
                       className="text-blue-600 text-sm"
                       target="_blank"
                       rel="noopener noreferrer"

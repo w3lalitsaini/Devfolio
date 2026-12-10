@@ -11,3 +11,10 @@ export async function api(path, options = {}) {
   if (!response.ok) throw new Error(data.error || 'The request could not be completed.');
   return data;
 }
+
+export async function uploadFile(path, file) {
+  const response = await fetch(`${API_URL}/api${path}`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': file.type }, body: file });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || 'The image could not be uploaded.');
+  return data;
+}

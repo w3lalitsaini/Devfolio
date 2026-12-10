@@ -1,5 +1,5 @@
 const blankPortfolio = {
-  personalInfo: { name: "", title: "", email: "", phone: "", portfolio: "", linkedin: "", github: "" },
+  personalInfo: { name: "", title: "", email: "", phone: "", portfolio: "", linkedin: "", github: "", photo: "" },
   summary: "",
   experience: [],
   education: [],

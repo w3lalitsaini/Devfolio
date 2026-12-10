@@ -11,6 +11,7 @@ import Dashboard from "../pages/Dashboard";
 import Account from "../pages/Account";
 import AuthFlow from "../pages/AuthFlow";
 import PublicPortfolio from "../pages/PublicPortfolio";
+import Admin from "../pages/Admin";
 import TemplatesPage from "../templates";
 import TemplateEditPage from "../templates/[id]";
 
@@ -32,11 +33,11 @@ const router = createBrowserRouter([
         path: "/dashboard",
         element: <Dashboard />,
       },
+      { path: "/admin", element: <Admin /> },
       {
         path: "/account",
         element: <Account />,
       },
-      { path: "/p/:slug", element: <PublicPortfolio /> },
       {
         path: "/create/:id",
         element: <TemplateEditPage />,
@@ -55,6 +56,7 @@ const router = createBrowserRouter([
       },
     ],
   },
+  { path: "/p/:slug", element: <PublicPortfolio /> },
   {
     path: "/signup",
     element: <AuthPage mode="signup" />,
