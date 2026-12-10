@@ -8,6 +8,9 @@ import Pricing from "../pages/Pricing";
 import Contact from "../pages/Contact";
 import AuthPage from "../pages/AuthPage";
 import Dashboard from "../pages/Dashboard";
+import Account from "../pages/Account";
+import AuthFlow from "../pages/AuthFlow";
+import PublicPortfolio from "../pages/PublicPortfolio";
 import TemplatesPage from "../templates";
 import TemplateEditPage from "../templates/[id]";
 
@@ -29,6 +32,11 @@ const router = createBrowserRouter([
         path: "/dashboard",
         element: <Dashboard />,
       },
+      {
+        path: "/account",
+        element: <Account />,
+      },
+      { path: "/p/:slug", element: <PublicPortfolio /> },
       {
         path: "/create/:id",
         element: <TemplateEditPage />,
@@ -55,6 +63,9 @@ const router = createBrowserRouter([
     path: "/signin",
     element: <AuthPage mode="signin" />,
   },
+  { path: "/verify-email", element: <AuthFlow mode="verify" /> },
+  { path: "/forgot-password", element: <AuthFlow mode="forgot" /> },
+  { path: "/reset-password", element: <AuthFlow mode="reset" /> },
 ]);
 
 const Routes = () => {

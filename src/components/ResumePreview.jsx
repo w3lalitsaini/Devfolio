@@ -4,55 +4,65 @@ import templates from "../data/templates";
 const ResumePreview = ({ resumeData, templateId = "template1" }) => {
   const pdfRef = useRef();
 
-  const [zoom, setZoom] = useState(1); // 1 = 100%
-  
-    const handleZoomIn = () => setZoom((prev) => Math.min(prev + 0.1, 1)); // max 200%
-    const handleZoomOut = () => setZoom((prev) => Math.max(prev - 0.1, 0.3)); // min 50%
+  const [zoom, setZoom] = useState(0.72);
+  const [downloadError, setDownloadError] = useState('');
+  const handleZoomIn = () => setZoom(prev => Math.min(prev + 0.1, 1.2));
+  const handleZoomOut = () => setZoom(prev => Math.max(prev - 0.1, 0.4));
 
   const handleDownload = async () => {
     const element = pdfRef.current;
-    const { default: html2pdf } = await import("html2pdf.js");
-    html2pdf()
-      .set({
+    setDownloadError('');
+    try {
+      const { default: html2pdf } = await import("html2pdf.js");
+      await html2pdf().set({
         margin: 0,
         filename: `Resume_${resumeData?.personalInfo?.name || "user"}.pdf`,
-        image: { type: "jpeg", quality: 0.1 },
+        image: { type: "jpeg", quality: 0.92 },
         html2canvas: { scale: 2 },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
       })
       .from(element)
       .save();
+    } catch {
+      setDownloadError('PDF export failed. Please try again.');
+    }
   };
 
   const {
-    personalInfo = templates.lalit.personalInfo,
-    summary = templates.lalit.summary,
-    experience = templates.lalit.experience,
-    education = templates.lalit.education,
-    skills = templates.lalit.skills,
-    projects = templates.lalit.projects,
-    awards = templates.lalit.awards,
-    languages = templates.lalit.languages,
-  } = resumeData || templates.lalit;
+    personalInfo = templates.template1.personalInfo,
+    summary = templates.template1.summary,
+    experience = templates.template1.experience,
+    education = templates.template1.education,
+    skills = templates.template1.skills,
+    projects = templates.template1.projects,
+    awards = templates.template1.awards,
+    languages = templates.template1.languages,
+  } = resumeData || templates.template1;
 
   return (
-    <div className="flex flex-col px-2 pb-2 scrollbar-hide bg-background rounded">
+    <div className="preview-panel">
       <button
+        type="button"
         onClick={handleDownload}
-        className="my-4 px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+        className="secondary-action"
       >
         Download as PDF
       </button>
-      <div className="flex justify-end gap-2 mb-2">
+      {downloadError && <p role="alert" className="form-error">{downloadError}</p>}
+      <div className="preview-tools">
         <button
+          type="button"
+          aria-label="Zoom out"
           onClick={handleZoomOut}
-          className="bg-gray-700 px-3 py-1 rounded"
+          className="zoom-action"
         >
           -
         </button>
         <button
+          type="button"
+          aria-label="Zoom in"
           onClick={handleZoomIn}
-          className="bg-gray-700 px-3 py-1 rounded"
+          className="zoom-action"
         >
           +
         </button>
@@ -60,7 +70,7 @@ const ResumePreview = ({ resumeData, templateId = "template1" }) => {
       </div>
 
       <div
-        className="scrollbar-hide flex justify-center"
+        className="preview-canvas"
         style={{
           transform: `scale(${zoom})`,
           transformOrigin: "top center",

@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 
 const TemplateCard = ({ id, name, thumbnail }) => {
   return (
-    <Link to={`/create/${id}`} className="block cursor-pointer border rounded-lg overflow-hidden hover:shadow-xl transition">
-      <img src={thumbnail} alt={name} className="w-full h-48 object-cover" />
-      <div className="p-4">
-        <h3 className="text-lg font-semibold text-white">{name}</h3>
+    <Link to={`/create/${id}`} className="template-card">
+      <img src={thumbnail} alt={`${name} portfolio preview`} />
+      <div className="template-card-caption">
+        <h3>{name}</h3><span aria-hidden="true">↗</span>
       </div>
     </Link>
   );

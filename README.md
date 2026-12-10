@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-The Vite client calls the same origin at `/api` by default. For local API development, copy `.env.example` to `.env.local` and set `VITE_API_URL=http://localhost:5000`.
+The Vite client calls the same origin at `/api` by default. Vercel rewrites `/api/*` to the Render API so browser sessions remain first-party, and sends client-side routes back to `index.html`. For local API development, copy `.env.example` to `.env.local` and set `VITE_API_URL=http://localhost:5000`.
 
 ## API
 

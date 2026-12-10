@@ -6,6 +6,8 @@ export default function AuthPage({ mode }) {
   const signup = mode === 'signup';
   const navigate = useNavigate();
   const [params] = useSearchParams();
+  const nextPath = params.get('next');
+  const safeNext = nextPath && new URL(nextPath, window.location.origin).origin === window.location.origin ? `${new URL(nextPath, window.location.origin).pathname}${new URL(nextPath, window.location.origin).search}${new URL(nextPath, window.location.origin).hash}` : '/dashboard';
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -14,7 +16,7 @@ export default function AuthPage({ mode }) {
     event.preventDefault(); setError(''); setBusy(true);
     try {
       await api(`/auth/${signup ? 'signup' : 'signin'}`, { method: 'POST', body: JSON.stringify(form) });
-      navigate(params.get('next') || '/dashboard', { replace: true });
+      navigate(signup ? `/verify-email?email=${encodeURIComponent(form.email)}` : safeNext, { replace: true });
     } catch (err) { setError(err.message); } finally { setBusy(false); }
   }
 
@@ -31,6 +33,7 @@ export default function AuthPage({ mode }) {
         {error && <p role="alert" className="form-error">{error}</p>}
         <button className="primary-action" disabled={busy}>{busy ? 'Please wait…' : signup ? 'Create account' : 'Sign in'}</button>
       </form>
+      {!signup && <Link className="forgot-link" to="/forgot-password">Forgot your password?</Link>}
       <p className="auth-switch">{signup ? 'Already have an account?' : 'New to Devfolio?'} <Link to={signup ? '/signin' : '/signup'}>{signup ? 'Sign in' : 'Create an account'}</Link></p>
     </section>
     <p className="auth-footnote">Your portfolio data belongs to you. We only use it to provide the service.</p>

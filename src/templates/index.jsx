@@ -1,18 +1,7 @@
-import React from "react";
-import templates from "./data";
-import TemplateCard from "../components/ui/TemplateCard";
+import templates from './data';
+import TemplateCard from '../components/ui/TemplateCard';
+import { Link } from 'react-router-dom';
 
-const TemplatesPage = () => {
-  return (
-    <section className="min-h-screen bg-background text-white py-10 px-6">
-      <h2 className="text-3xl font-bold text-center mb-8">Choose a Template</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-        {templates.map((template) => (
-          <TemplateCard key={template.id} {...template} />
-        ))}
-      </div>
-    </section>
-  );
-};
-
-export default TemplatesPage;
+export default function TemplatesPage() {
+  return <main className="content-page templates-page"><div className="page-heading-row"><div><p className="eyebrow">THE STARTING POINT</p><h1>Choose a layout.</h1><p className="page-lede">Each one is a different way to introduce your work. You can change every detail in the editor.</p></div><Link className="text-action" to="/dashboard">Your saved work ↗</Link></div><div className="template-grid">{templates.map((template, index) => <article className="template-tile" key={template.id}><TemplateCard {...template} /><p className="template-index">LAYOUT {String(index + 1).padStart(2, '0')}</p></article>)}</div></main>;
+}
