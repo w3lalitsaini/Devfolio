@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://eternal-echoes-lac.vercel.app/api/:path*"
+      "destination": "https://devfolio-saas-api-w3lalitsaini.onrender.com/api/:path*"
     },
     {
       "source": "/:path*",

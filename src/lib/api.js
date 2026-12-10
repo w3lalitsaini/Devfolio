@@ -8,13 +8,13 @@ export async function api(path, options = {}) {
   });
   if (response.status === 204) return null;
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || 'The request could not be completed.');
+  if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : data.error?.message || 'The request could not be completed.');
   return data;
 }
 
 export async function uploadFile(path, file) {
   const response = await fetch(`${API_URL}/api${path}`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': file.type }, body: file });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || 'The image could not be uploaded.');
+  if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : data.error?.message || 'The image could not be uploaded.');
   return data;
 }
