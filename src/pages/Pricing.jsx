@@ -1,23 +1,56 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
+import '../styles/premium.css';
+
+function loadRazorpay() {
+  if (window.Razorpay) return Promise.resolve(true);
+  return new Promise(resolve => {
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true); script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
 
 export default function Pricing() {
   const [plan, setPlan] = useState(null);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const [params] = useSearchParams();
   const navigate = useNavigate();
   useEffect(() => { api('/billing/plan').then(setPlan).catch(err => setError(err.message)); }, []);
+
   async function checkout() {
-    setBusy(true); setError('');
-    try { const { url } = await api('/billing/checkout', { method: 'POST', body: JSON.stringify({}) }); window.location.assign(url); }
-    catch (err) {
+    setBusy(true); setError(''); setNotice('');
+    try {
+      const checkoutReady = await loadRazorpay();
+      if (!checkoutReady) throw new Error('Secure checkout could not load. Check your connection and try again.');
+      const order = await api('/billing/checkout', { method: 'POST', body: JSON.stringify({}) });
+      const widget = new window.Razorpay({ ...order, handler: async response => {
+        try { await api('/billing/verify', { method: 'POST', body: JSON.stringify(response) }); setNotice('Payment verified. Your Base plan is ready.'); setPlan(value => ({ ...value, purchased: true })); }
+        catch (err) { setError(err.message); }
+        finally { setBusy(false); }
+      }, modal: { ondismiss: () => setBusy(false) } });
+      widget.on('payment.failed', response => { setError(response.error?.description || 'Payment did not complete. You can try again.'); setBusy(false); });
+      widget.open();
+    } catch (err) {
       if (err.message.toLowerCase().includes('sign in')) navigate('/signin?next=%2Fpricing', { replace: true });
       else setError(err.message);
       setBusy(false);
     }
   }
-  const price = plan?.enabled && plan.amount != null ? new Intl.NumberFormat(undefined, { style: 'currency', currency: plan.currency.toUpperCase() }).format(plan.amount / 100) : null;
-  return <main className="content-page pricing-page"><p className="eyebrow">PLANS</p><h1>A clear start, room to grow.</h1><p className="page-lede">Build a portfolio website and resume in one workspace. Choose a plan by how many drafts you want to keep.</p>{params.get('billing') === 'success' && <p className="success-message" role="status">Checkout completed. Your plan will update as soon as Stripe confirms the subscription.</p>}{params.get('billing') === 'cancelled' && <p className="page-lede" role="status">Checkout was cancelled. Your current plan is unchanged.</p>}<div className="plan-grid"><article className="plan-card"><p className="eyebrow">FREE</p><h2>For a first portfolio</h2><p className="plan-price">₹0 <span>/ forever</span></p><p className="page-lede">The core tools to create your first complete work sample.</p><ul><li>3 saved website or resume drafts</li><li>All four visual layouts</li><li>12 website and 8 resume examples</li><li>Public portfolio publishing</li><li>Resume PDF export</li><li>Project and profile image uploads</li><li>Email OTP sign-in</li></ul><Link className="primary-action" to="/signup">Create a free account</Link></article><article className="plan-card plan-card-pro"><p className="eyebrow">PRO</p><h2>For a growing body of work</h2><p className="plan-price">{price || 'Subscription'} <span>{price ? `/ ${plan.interval}` : ''}</span></p><p className="page-lede">Keep more versions ready for different roles, clients and opportunities.</p><ul><li>Unlimited saved drafts</li><li>All four visual layouts</li><li>Every website and resume example</li><li>Multiple public portfolio links</li><li>Resume PDF export</li><li>Project and profile image uploads</li><li>Manage subscription and invoices through Stripe</li></ul>{plan?.enabled ? <button className="primary-action" disabled={busy} onClick={checkout}>{busy ? 'Opening secure checkout…' : 'Subscribe securely'}</button> : <p className="field-note">Pro billing is being configured. The free plan is available to start.</p>}</article></div>{error && <p role="alert" className="form-error pricing-error">{error}</p>}<section className="pricing-detail"><p className="eyebrow">PLAN DETAILS</p><h2>Your drafts stay under your control.</h2><div><article><h3>Private until you publish</h3><p>New portfolios start as drafts. Your public URL responds only after you choose Publish in the editor.</p></article><article><h3>Manage billing in one place</h3><p>Pro customers can update payment details, review invoices or cancel through Stripe’s billing portal from account settings.</p></article><article><h3>Images stay in your Cloudinary workspace</h3><p>Uploads are associated with the signed-in account folder. The API checks the file type and size before sending it to your Cloudinary account.</p></article></div></section></main>;
+
+  const price = plan?.enabled && plan.amount != null ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: plan.currency || 'INR', maximumFractionDigits: 0 }).format(plan.amount / 100) : null;
+  return <main className="content-page pricing-page"><p className="eyebrow">PLANS FOR THE NEXT CHAPTER</p><h1>Start small. Make it yours.</h1><p className="page-lede">Build a portfolio website and resume in one thoughtful workspace. Choose the amount of room and support that fits your work.</p>
+    {notice && <p className="success-message" role="status">{notice}</p>}{params.get('billing') === 'cancelled' && <p className="page-lede" role="status">Checkout was closed. Your account remains unchanged.</p>}
+    <div className="plan-grid plan-grid-three">
+      <article className="plan-card"><p className="eyebrow">01 / FREE</p><h2>Find your footing.</h2><p className="plan-price">₹0 <span>/ forever</span></p><p className="page-lede">A complete first portfolio or resume, without a deadline.</p><ul><li>3 saved website and resume drafts</li><li>All new layouts and examples</li><li>One public portfolio link</li><li>A4 resume PDF export</li><li>Email verification and private drafts</li></ul><Link className="primary-action" to="/signup">Start for free</Link></article>
+      <article className="plan-card plan-card-pro"><p className="eyebrow">02 / BASE</p><h2>Keep your work in motion.</h2><p className="plan-price">{price || 'Price configured at checkout'} <span>{price ? `/ ${plan.interval || 'one time'}` : ''}</span></p><p className="page-lede">More room for the different roles, clients and projects you want to show.</p><ul><li>Unlimited saved drafts</li><li>Every website and resume example</li><li>Multiple public portfolio links</li><li>Project and profile image uploads</li><li>Secure Razorpay checkout</li></ul>{plan?.purchased ? <p className="success-message">Base plan active on this account.</p> : plan?.enabled ? <button className="primary-action" disabled={busy} onClick={checkout}>{busy ? 'Opening secure checkout…' : 'Choose Base'}</button> : <p className="field-note">Base checkout will appear once Razorpay keys, webhook secret and price are configured.</p>}</article>
+      <article className="plan-card"><p className="eyebrow">03 / CUSTOM</p><h2>Made around your team.</h2><p className="plan-price">Let’s talk</p><p className="page-lede">A tailored setup for studios, schools and teams supporting many portfolios.</p><ul><li>Team workspace and onboarding</li><li>Shared brand and layout guidance</li><li>Volume and support options</li><li>A clear scope before any commitment</li></ul><Link className="primary-action" to="/contact?subject=Custom%20plan">Talk about Custom</Link></article>
+    </div>
+    {error && <p role="alert" className="form-error pricing-error">{error}</p>}
+    <section className="pricing-detail"><p className="eyebrow">CLEAR BY DESIGN</p><h2>Your work stays yours.</h2><div><article><h3>Private until you publish</h3><p>New portfolios start as drafts. A public page appears only after you publish it.</p></article><article><h3>Payments through Razorpay</h3><p>Base checkout opens Razorpay securely. The plan updates only after the backend verifies a captured payment.</p></article><article><h3>Image storage you control</h3><p>Project and profile images go to your Cloudinary account after the upload is checked by the API.</p></article></div></section>
+  </main>;
 }

@@ -1,4 +1,5 @@
 import '../styles/website.css';
+import '../styles/premium.css';
 import { safeExternalUrl } from '../lib/safeUrl';
 
 export default function WebsitePreview({ content, templateId = 'template1' }) {

@@ -1,23 +1,23 @@
 const templates = [
   {
     id: "template1",
-    name: "Classic Portfolio",
-    thumbnail: "/template-img/dark-v1.png",
+    name: "Forma / Studio",
+    description: "A spacious case study layout for craft and product work.",
   },
   {
     id: "template2",
-    name: "Modern Minimal",
-    thumbnail: "/template-img/dark-v2.png",
+    name: "Index / Systems",
+    description: "A precise, type-led home for engineering and systems work.",
   },
   {
     id: "template3",
-    name: "Editorial",
-    thumbnail: "/template-img/dark-v4.png",
+    name: "Fieldnotes / Editorial",
+    description: "A considered editorial rhythm for research and writing.",
   },
   {
     id: "template4",
-    name: "Project Grid",
-    thumbnail: "/template-img/port-v3.png",
+    name: "Archive / Objects",
+    description: "A visual project archive for independent makers.",
   },
 ];
 
