@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-`Frontend/.env.local` can set `VITE_API_URL=http://localhost:5000` for local API development. Leave it blank when serving the frontend through Vercel; `vercel.json` proxies `/api/*` to the API origin and sends app routes to `index.html`.
+Set `VITE_API_URL` to the deployed API base URL (for example, `https://your-api.onrender.com`) in Vercel Project Settings → Environment Variables for Production, Preview and Development as appropriate. Vite embeds this value at build time. For local API development, use `VITE_API_URL=http://localhost:5000` in `.env.local`. Leave it blank only when you have separately configured a same-origin reverse proxy; the supplied `vercel.json` handles SPA routes, not API proxying.
 
 ## Build
 
