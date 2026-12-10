@@ -17,10 +17,11 @@ const ResumePreview = ({ resumeData, templateId = "template1" }) => {
       const { default: html2pdf } = await import("html2pdf.js");
       await html2pdf().set({
         margin: 0,
-        filename: `Resume_${resumeData?.personalInfo?.name || "user"}.pdf`,
+        filename: `Resume_${String(resumeData?.personalInfo?.name || "user").replace(/[^a-z0-9_-]+/gi, "_").replace(/^_+|_+$/g, "") || "user"}.pdf`,
         image: { type: "jpeg", quality: 0.92 },
-        html2canvas: { scale: 2 },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        html2canvas: { scale: 2, useCORS: true, allowTaint: false, backgroundColor: "#ffffff" },
+        pagebreak: { mode: ["css", "legacy"], avoid: ["h1", "h2", "h3", "img", "li"] },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait", compress: true },
       })
       .from(element)
       .save();
