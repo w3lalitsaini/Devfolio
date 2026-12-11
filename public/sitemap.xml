@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://devfolio-saas.vercel.app/</loc></url>
   <url><loc>https://devfolio-saas.vercel.app/templates</loc></url>
+  <url><loc>https://devfolio-saas.vercel.app/templates/resume</loc></url>
+  <url><loc>https://devfolio-saas.vercel.app/templates/website</loc></url>
+  <url><loc>https://devfolio-saas.vercel.app/custom-website-development</loc></url>
   <url><loc>https://devfolio-saas.vercel.app/service</loc></url>
   <url><loc>https://devfolio-saas.vercel.app/pricing</loc></url>
   <url><loc>https://devfolio-saas.vercel.app/about</loc></url>

@@ -2,17 +2,19 @@ import React, { useRef, useState } from "react";
 import templates from "../data/templates";
 import { safeExternalUrl } from "../lib/safeUrl";
 
-const ResumePreview = ({ resumeData, templateId = "template1" }) => {
+const ResumePreview = ({ resumeData, templateId = "template1", embedded = false }) => {
   const pdfRef = useRef();
 
   const [zoom, setZoom] = useState(0.72);
   const [downloadError, setDownloadError] = useState('');
+  const [downloading, setDownloading] = useState(false);
   const handleZoomIn = () => setZoom(prev => Math.min(prev + 0.1, 1.2));
   const handleZoomOut = () => setZoom(prev => Math.max(prev - 0.1, 0.4));
 
   const handleDownload = async () => {
     const element = pdfRef.current;
     setDownloadError('');
+    setDownloading(true);
     try {
       const { default: html2pdf } = await import("html2pdf.js");
       await html2pdf().set({
@@ -27,6 +29,8 @@ const ResumePreview = ({ resumeData, templateId = "template1" }) => {
       .save();
     } catch {
       setDownloadError('PDF export failed. Please try again.');
+    } finally {
+      setDownloading(false);
     }
   };
 
@@ -41,47 +45,11 @@ const ResumePreview = ({ resumeData, templateId = "template1" }) => {
     languages = templates.template1.languages,
   } = resumeData || templates.template1;
 
-  return (
-    <div className="preview-panel">
-      <button
-        type="button"
-        onClick={handleDownload}
-        className="secondary-action"
-      >
-        Download as PDF
-      </button>
-      {downloadError && <p role="alert" className="form-error">{downloadError}</p>}
-      <div className="preview-tools">
-        <button
-          type="button"
-          aria-label="Zoom out"
-          onClick={handleZoomOut}
-          className="zoom-action"
-        >
-          -
-        </button>
-        <button
-          type="button"
-          aria-label="Zoom in"
-          onClick={handleZoomIn}
-          className="zoom-action"
-        >
-          +
-        </button>
-        <span className="text-sm">Zoom: {Math.round(zoom * 100)}%</span>
-      </div>
-
-      <div
-        className="preview-canvas"
-        style={{
-          transform: `scale(${zoom})`,
-          transformOrigin: "top center",
-        }}
-      >
-        <div
-          ref={pdfRef}
-          className={`resume-paper resume-${templateId} w-[210mm] min-h-[297mm] p-10 bg-white text-black text-[12pt] font-sans leading-relaxed shadow mx-auto`}
-        >
+  const paper = (
+    <div
+      ref={pdfRef}
+      className={`resume-paper resume-${templateId} w-[210mm] min-h-[297mm] p-10 bg-white text-black text-[12pt] font-sans leading-relaxed shadow mx-auto`}
+    >
           {/* Header */}
           <div className="border-b pb-3 mb-4">
             {personalInfo.photo && <img className="resume-profile-photo" src={personalInfo.photo} crossOrigin="anonymous" alt={`${personalInfo.name || 'Profile'} portrait`} />}
@@ -205,7 +173,50 @@ const ResumePreview = ({ resumeData, templateId = "template1" }) => {
               <p>{languages.join(", ")}</p>
             </div>
           )}
-        </div>
+    </div>
+  );
+
+  if (embedded) return paper;
+
+  return (
+    <div className="preview-panel">
+      <button
+        type="button"
+        disabled={downloading}
+        onClick={handleDownload}
+        className="secondary-action"
+      >
+        {downloading ? "Generating PDF…" : "Download as PDF"}
+      </button>
+      {downloadError && <p role="alert" className="form-error">{downloadError}</p>}
+      <div className="preview-tools">
+        <button
+          type="button"
+          aria-label="Zoom out"
+          onClick={handleZoomOut}
+          className="zoom-action"
+        >
+          -
+        </button>
+        <button
+          type="button"
+          aria-label="Zoom in"
+          onClick={handleZoomIn}
+          className="zoom-action"
+        >
+          +
+        </button>
+        <span className="text-sm">Zoom: {Math.round(zoom * 100)}%</span>
+      </div>
+
+      <div
+        className="preview-canvas"
+        style={{
+          transform: `scale(${zoom})`,
+          transformOrigin: "top center",
+        }}
+      >
+        {paper}
       </div>
     </div>
   );

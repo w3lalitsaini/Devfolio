@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
+import { usePageMeta } from '../lib/seo';
 import '../styles/premium.css';
 
 function loadRazorpay() {
@@ -20,6 +21,11 @@ export default function Pricing() {
   const [busy, setBusy] = useState(false);
   const [params] = useSearchParams();
   const navigate = useNavigate();
+  usePageMeta({
+    title: 'Pricing & Plans',
+    description: 'Start free with up to 3 saved drafts, A4 PDF export, and public portfolio publishing, or unlock unlimited drafts with Base.',
+    path: '/pricing',
+  });
   useEffect(() => { api('/billing/plan').then(setPlan).catch(() => setPlan({ enabled: false })); }, []);
 
   async function checkout() {

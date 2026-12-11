@@ -1,5 +1,80 @@
-import { Link } from "react-router-dom";
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { portfolioDemos, resumeDemos } from '../data/demos';
+import LiveTemplateThumbnail from './ui/LiveTemplateThumbnail';
 
 export default function Landing() {
-  return <section className="home-hero"><div className="hero-copy"><p className="eyebrow">A portfolio builder for developers</p><h1>Your work deserves a better place on the web.</h1><p className="hero-lede">Bring your projects, experience, and point of view together in a portfolio that feels like yours. Start with a template, make it personal, and export when you’re ready.</p><div className="hero-actions"><Link className="primary-action" to="/templates">Choose a template <span aria-hidden="true">↗</span></Link><Link className="text-action" to="/pricing">See what’s included</Link></div><p className="hero-note">Free to start · No card required</p></div><div className="hero-visual"><img className="hero-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Sunlit creative studio workspace" fetchPriority="high"/><div className="portfolio-sheet" aria-label="Sample portfolio layout"><div className="sheet-top"><span className="sheet-dot"/><span>YOUR NAME / PORTFOLIO</span><span>01 — 04</span></div><div className="sheet-body"><p className="sheet-kicker">DESIGN ENGINEER · BENGALURU</p><p className="sheet-title">Making useful things for the web.</p><p className="sheet-description">A considered introduction, a few things I’ve built, and the details behind the work.</p><div className="sheet-divider"/><div className="sheet-project"><span>01</span><strong>Fieldnotes</strong><span>Product design · 2025</span><b>↗</b></div><div className="sheet-project"><span>02</span><strong>Open source toolkit</strong><span>Engineering · 2024</span><b>↗</b></div><div className="sheet-project"><span>03</span><strong>Community platform</strong><span>Full stack · 2024</span><b>↗</b></div></div><div className="sheet-bottom"><span>SELECTED WORK</span><span>SCROLL TO EXPLORE ↓</span></div></div></div></section>;
+  const [previewMode, setPreviewMode] = useState('website');
+  const websiteDemo = portfolioDemos[0];
+  const resumeDemo = resumeDemos[0];
+
+  return (
+    <section className="home-hero-expanded">
+      <div className="hero-copy">
+        <p className="eyebrow">RESUME &amp; PORTFOLIO WEBSITE BUILDER</p>
+        <h1>Build Your Professional Resume and Portfolio Website — All in One Place.</h1>
+        <p className="hero-lede">
+          Create a clean A4 resume with PDF export and a responsive personal portfolio website from one focused workspace. Pick a template, customize your sections, and publish when you&apos;re ready.
+        </p>
+        <div className="hero-actions">
+          <Link className="primary-action" to="/templates">
+            Start Building Free <span aria-hidden="true">↗</span>
+          </Link>
+          <Link className="text-action" to="/templates">
+            Explore Templates
+          </Link>
+        </div>
+        <ul className="hero-sublist">
+          <li>Free to start, no card required</li>
+          <li>Live editor &amp; instant preview</li>
+          <li>PDF export &amp; public `/p/` link</li>
+        </ul>
+      </div>
+
+      <div className="hero-product-frame" aria-label="Interactive product preview">
+        <div className="hero-frame-bar">
+          <div className="hero-frame-dots" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="hero-frame-tabs" role="tablist" aria-label="Preview mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={previewMode === 'website'}
+              className={previewMode === 'website' ? 'active' : ''}
+              onClick={() => setPreviewMode('website')}
+            >
+              Portfolio Website
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={previewMode === 'resume'}
+              className={previewMode === 'resume' ? 'active' : ''}
+              onClick={() => setPreviewMode('resume')}
+            >
+              Resume &amp; PDF
+            </button>
+          </div>
+        </div>
+        <div className="hero-frame-body">
+          {previewMode === 'website' ? (
+            <LiveTemplateThumbnail
+              type="website"
+              templateId={websiteDemo.template}
+              content={websiteDemo.content}
+            />
+          ) : (
+            <LiveTemplateThumbnail
+              type="resume"
+              templateId={resumeDemo.template}
+              content={resumeDemo.content}
+            />
+          )}
+        </div>
+      </div>
+    </section>
+  );
 }
