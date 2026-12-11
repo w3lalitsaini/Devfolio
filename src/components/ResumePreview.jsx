@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import templates from "../data/templates";
 import { safeExternalUrl } from "../lib/safeUrl";
+import "../styles/templates16.css";
 
 const ResumePreview = ({ resumeData, templateId = "template1", embedded = false }) => {
   const pdfRef = useRef();

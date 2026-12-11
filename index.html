@@ -21,6 +21,16 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://devfolio-saas.vercel.app/" />
   <title>Devfolio — Resume & Portfolio Website Builder</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('devfolio_theme') || 'system';
+        var r = t === 'light' || t === 'dark' ? t : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = r;
+        document.documentElement.style.colorScheme = r;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>

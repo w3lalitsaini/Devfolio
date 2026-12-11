@@ -93,6 +93,12 @@ test.describe('Devfolio E2E Production Verification', () => {
         inquiries.push(item);
         return route.fulfill({ status: 201, json: { message: 'Your project inquiry has been received.', inquiry: item } });
       }
+      if (path === '/api/admin/templates') {
+        return route.fulfill({ status: 200, json: { templates: [{ key: 'template1', name: 'Forma / Studio', category: 'Editorial', rendererKey: 'forma', status: 'published', sortOrder: 1 }] } });
+      }
+      if (path === '/api/admin/system-status') {
+        return route.fulfill({ status: 200, json: { status: { nodeVersion: 'v22.0.0', emailReady: true, brevoApiConfigured: true, cloudinaryReady: true, razorpayReady: false, renderEnv: false } } });
+      }
       if (path === '/api/admin/overview' || path.startsWith('/api/admin/inquiries')) {
         if (!currentUser) return route.fulfill({ status: 401, json: { error: 'Please sign in to continue.' } });
         if (currentUser.role !== 'admin') return route.fulfill({ status: 403, json: { error: 'Admin access is required.' } });
@@ -132,6 +138,13 @@ test.describe('Devfolio E2E Production Verification', () => {
     const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(desktopOverflow).toBe(false);
 
+    // 1b. Light/Dark theme toggle works
+    await page.getByRole('button', { name: /Theme:/i }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.getByRole('button', { name: /Theme:/i }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.getByRole('button', { name: /Theme:/i }).click();
+
     // 2 & 3. Header & Footer navigation
     await expect(page.locator('footer a[href="https://w3lalit.vercel.app/"]').first()).toBeVisible();
     await page.getByRole('link', { name: 'Templates', exact: true }).first().click();
@@ -152,6 +165,9 @@ test.describe('Devfolio E2E Production Verification', () => {
     await expect(page.locator('.resume-paper h1')).toContainText('Aarav Sharma');
     await page.getByRole('button', { name: 'Index / Systems' }).click();
     await expect(page.locator('.resume-paper')).toHaveClass(/resume-template2/);
+    await page.getByLabel('All 16 templates').selectOption('template5');
+    await expect(page.locator('.resume-paper')).toHaveClass(/resume-template5/);
+    await expect(page.locator('.resume-paper h1')).toContainText('Aarav Sharma');
     await expect(page.getByRole('button', { name: 'Download as PDF' })).toBeVisible();
     await page.screenshot({ path: 'test-results/screenshots/resume-builder.png' });
 
@@ -182,12 +198,16 @@ test.describe('Devfolio E2E Production Verification', () => {
     await expect(page.getByRole('status')).toContainText(/inquiry has been received/i);
     await page.screenshot({ path: 'test-results/screenshots/custom-website.png' });
 
-    // 19. Admin Inquiries tab & status update (with admin user)
+    // 19. Admin Inquiries tab & CMS System/Templates tabs
     await page.goto('/admin');
     await page.getByRole('button', { name: 'Inquiries' }).click();
     await expect(page.getByText('Rohan Verma')).toBeVisible();
     await page.getByLabel('Status for Rohan Verma').selectOption('reviewed');
     await expect(page.getByRole('status')).toContainText(/Inquiry updated/i);
+    await page.getByRole('button', { name: 'Templates', exact: true }).click();
+    await expect(page.getByText('Forma / Studio')).toBeVisible();
+    await page.getByRole('button', { name: 'System', exact: true }).click();
+    await expect(page.getByText('Email Delivery')).toBeVisible();
 
     // 20. Logout, Auth flows (Signup -> OTP Verify, Forgot Password, Signin), and Non-Admin restriction
     await page.goto('/dashboard');

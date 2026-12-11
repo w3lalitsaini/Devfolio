@@ -1,6 +1,6 @@
 const blankPortfolio = {
-  personalInfo: { name: "", title: "", email: "", phone: "", portfolio: "", linkedin: "", github: "", photo: "" },
-  summary: "",
+  personalInfo: { name: '', title: '', email: '', phone: '', portfolio: '', linkedin: '', github: '', photo: '' },
+  summary: '',
   experience: [],
   education: [],
   skills: [],
@@ -9,6 +9,7 @@ const blankPortfolio = {
   languages: [],
 };
 
-const templates = Object.fromEntries(["template1", "template2", "template3", "template4"].map(id => [id, structuredClone(blankPortfolio)]));
+const keys = Array.from({ length: 16 }, (_, i) => `template${i + 1}`);
+const templates = Object.fromEntries(keys.map((id) => [id, structuredClone(blankPortfolio)]));
 
 export default templates;

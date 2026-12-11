@@ -26,10 +26,25 @@ export function injectPortfolioMeta(html, portfolio, slug, siteUrl = DEFAULT_SIT
   }
 
   const title = escapeHtml(`${portfolio.title} | Devfolio`);
-  const rawDesc = portfolio.content?.summary || portfolio.content?.personalInfo?.title || 'Explore this portfolio on Devfolio.';
+  const rawDesc =
+    portfolio.description ||
+    portfolio.content?.summary ||
+    portfolio.content?.personalInfo?.title ||
+    'Explore this portfolio on Devfolio.';
   const description = escapeHtml(String(rawDesc).replace(/\s+/g, ' ').trim().slice(0, 160));
   const safeCanonical = escapeHtml(canonicalUrl);
-  const authorName = escapeHtml(portfolio.content?.personalInfo?.name || portfolio.title);
+  const authorName = escapeHtml(portfolio.authorName || portfolio.content?.personalInfo?.name || portfolio.title);
+
+  const candidateImage =
+    portfolio.ogImage ||
+    portfolio.content?.personalInfo?.photo ||
+    portfolio.content?.projects?.find?.((p) => p?.image)?.image ||
+    '';
+  const safeOgImage = escapeHtml(
+    typeof candidateImage === 'string' && /^https:\/\/.+/i.test(candidateImage)
+      ? candidateImage
+      : `${cleanSiteUrl}/og-devfolio.svg`
+  );
 
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
@@ -39,8 +54,8 @@ export function injectPortfolioMeta(html, portfolio, slug, siteUrl = DEFAULT_SIT
     url: canonicalUrl,
     mainEntity: {
       '@type': 'Person',
-      name: portfolio.content?.personalInfo?.name || portfolio.title,
-      jobTitle: portfolio.content?.personalInfo?.title || undefined,
+      name: portfolio.authorName || portfolio.content?.personalInfo?.name || portfolio.title,
+      jobTitle: portfolio.jobTitle || portfolio.content?.personalInfo?.title || undefined,
     },
   });
 
@@ -51,11 +66,16 @@ export function injectPortfolioMeta(html, portfolio, slug, siteUrl = DEFAULT_SIT
     .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${title}" />`)
     .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${description}" />`)
     .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${safeCanonical}" />`)
+    .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${safeOgImage}" />`)
     .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${title}" />`)
     .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${description}" />`)
+    .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${safeOgImage}" />`)
     .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${safeCanonical}" />`);
 
-  next = next.replace('</head>', `  <script type="application/ld+json">${jsonLd}</script>\n</head>`);
+  next = next.replace(
+    '</head>',
+    `  <meta property="og:image:alt" content="${authorName} portfolio preview" />\n  <script type="application/ld+json">${jsonLd}</script>\n</head>`
+  );
   return next;
 }
 
@@ -100,12 +120,20 @@ export default async function handler(req, res) {
   let portfolio = null;
   if (slug) {
     try {
-      const apiRes = await fetch(`${apiUrl}/api/public/${encodeURIComponent(slug)}`, {
+      const metaRes = await fetch(`${apiUrl}/api/public/${encodeURIComponent(slug)}/meta`, {
         headers: { accept: 'application/json' },
       });
-      if (apiRes.ok) {
-        const data = await apiRes.json();
-        portfolio = data?.portfolio || null;
+      if (metaRes.ok) {
+        const data = await metaRes.json();
+        portfolio = data?.meta || null;
+      } else if (metaRes.status === 404) {
+        const apiRes = await fetch(`${apiUrl}/api/public/${encodeURIComponent(slug)}`, {
+          headers: { accept: 'application/json' },
+        });
+        if (apiRes.ok) {
+          const data = await apiRes.json();
+          portfolio = data?.portfolio || null;
+        }
       }
     } catch {
       // Fallback to base HTML if API is unreachable

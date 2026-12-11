@@ -9,8 +9,10 @@ const baseHtml = `<!doctype html>
   <meta property="og:title" content="Default OG" />
   <meta property="og:description" content="Default OG desc" />
   <meta property="og:url" content="https://devfolio-saas.vercel.app/" />
+  <meta property="og:image" content="https://devfolio-saas.vercel.app/og-devfolio.svg" />
   <meta name="twitter:title" content="Default TW" />
   <meta name="twitter:description" content="Default TW desc" />
+  <meta name="twitter:image" content="https://devfolio-saas.vercel.app/og-devfolio.svg" />
   <link rel="canonical" href="https://devfolio-saas.vercel.app/" />
   <title>Devfolio</title>
 </head>
@@ -38,6 +40,9 @@ describe('injectPortfolioMeta (crawler SEO)', () => {
     expect(html).toContain('<meta name="description" content="Building fast web apps and developer tools." />');
     expect(html).toContain('<link rel="canonical" href="https://devfolio-saas.vercel.app/p/aarav-dev" />');
     expect(html).toContain('<meta property="og:title" content="Aarav Portfolio | Devfolio" />');
+    expect(html).toContain('<meta property="og:image" content="https://devfolio-saas.vercel.app/og-devfolio.svg" />');
+    expect(html).toContain('<meta property="og:image:alt" content="Aarav portfolio preview" />');
+    expect(html).toContain('<meta name="twitter:image" content="https://devfolio-saas.vercel.app/og-devfolio.svg" />');
     expect(html).toContain('<meta name="twitter:title" content="Aarav Portfolio | Devfolio" />');
     expect(html).toContain('<script type="application/ld+json">');
   });

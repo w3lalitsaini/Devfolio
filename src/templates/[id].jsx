@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import templates from '../data/templates';
-import templateList from './data';
+import templateList, { TEMPLATE_KEYS } from './data';
 import ResumeForm from '../components/ResumeForm';
 import ResumePreview from '../components/ResumePreview';
 import WebsitePreview from '../components/WebsitePreview';
@@ -16,7 +16,7 @@ const TemplateEditPage = () => {
   const [searchParams] = useSearchParams();
   const demoId = searchParams.get('demo');
   const [activeTemplate, setActiveTemplate] = useState(
-    ['template1', 'template2', 'template3', 'template4'].includes(id) ? id : 'template1'
+    TEMPLATE_KEYS.includes(id) ? id : 'template1'
   );
   const [portfolioType, setPortfolioType] = useState(searchParams.get('type') === 'resume' ? 'resume' : 'website');
   const [resumeData, setResumeData] = useState(null);
@@ -35,7 +35,7 @@ const TemplateEditPage = () => {
 
   useEffect(() => {
     let cancelled = false;
-    const validId = ['template1', 'template2', 'template3', 'template4'].includes(id) ? id : 'template1';
+    const validId = TEMPLATE_KEYS.includes(id) ? id : 'template1';
     setActiveTemplate(validId);
 
     const portfolioIdFromUrl = searchParams.get('portfolio');
@@ -183,7 +183,7 @@ const TemplateEditPage = () => {
         </div>
 
         <div className="editor-template-bar" role="group" aria-label="Switch template layout">
-          {templateList.map((tpl) => (
+          {templateList.slice(0, 4).map((tpl) => (
             <button
               key={tpl.id}
               type="button"
@@ -193,6 +193,18 @@ const TemplateEditPage = () => {
               {tpl.name}
             </button>
           ))}
+          <select
+            aria-label="All 16 templates"
+            className="gallery-select"
+            value={activeTemplate}
+            onChange={(event) => setActiveTemplate(event.target.value)}
+          >
+            {templateList.map((tpl) => (
+              <option key={tpl.id} value={tpl.id}>
+                {tpl.name} ({tpl.layoutStyle})
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 

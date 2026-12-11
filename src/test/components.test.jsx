@@ -5,6 +5,8 @@ import Navbar from '../components/ui/Navbar';
 import Footer from '../components/ui/Footer';
 import TemplatesPage from '../templates';
 import CustomWebsiteDevelopment from '../pages/CustomWebsiteDevelopment';
+import { ThemeProvider } from '../lib/theme';
+import templateList from '../templates/data';
 
 describe('Core UI & Conversion Components', () => {
   beforeEach(() => {
@@ -18,16 +20,29 @@ describe('Core UI & Conversion Components', () => {
     );
   });
 
-  it('renders Navbar with key product links and mobile toggle', () => {
+  it('renders Navbar with key product links and theme toggle', () => {
     render(
-      <MemoryRouter>
-        <Navbar />
-      </MemoryRouter>
+      <ThemeProvider>
+        <MemoryRouter>
+          <Navbar />
+        </MemoryRouter>
+      </ThemeProvider>
     );
     expect(screen.getByRole('link', { name: 'Resume Builder' })).toHaveAttribute('href', '/templates/resume');
     expect(screen.getByRole('link', { name: 'Website Builder' })).toHaveAttribute('href', '/templates/website');
     expect(screen.getByRole('link', { name: 'Custom Websites' })).toHaveAttribute('href', '/custom-website-development');
     expect(screen.getByRole('link', { name: 'Get Started' })).toHaveAttribute('href', '/signup');
+    const themeBtn = screen.getByRole('button', { name: /Theme:/i });
+    fireEvent.click(themeBtn);
+    expect(document.documentElement.dataset.theme).toBe('light');
+    fireEvent.click(themeBtn);
+    expect(document.documentElement.dataset.theme).toBe('dark');
+  });
+
+  it('exposes all 16 distinct templates in the catalog', () => {
+    expect(templateList).toHaveLength(16);
+    const ids = new Set(templateList.map((t) => t.id));
+    expect(ids.size).toBe(16);
   });
 
   it('renders Footer with Lalit Saini portfolio link and Custom Website Development CTA', () => {
@@ -55,7 +70,7 @@ describe('Core UI & Conversion Components', () => {
     );
     const searchInput = screen.getByPlaceholderText('Search role, skill, or name');
     fireEvent.change(searchInput, { target: { value: 'zzzz-no-match' } });
-    expect(screen.getByText(/No templates match your current filter/i)).toBeInTheDocument();
+    expect(screen.getByText(/No layouts match your current filter/i)).toBeInTheDocument();
 
     fireEvent.change(searchInput, { target: { value: '' } });
     const previewButtons = screen.getAllByRole('button', { name: 'Preview' });

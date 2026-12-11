@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo';
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-inner footer-expanded">
         <div className="footer-brand">
-          <Link to="/" className="wordmark">
-            devfolio<span>.</span>
-          </Link>
+          <BrandLogo />
           <p>
             Build your professional resume and portfolio website in one focused workspace.
           </p>

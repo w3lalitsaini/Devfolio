@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { api } from '../../lib/api';
+import BrandLogo from './BrandLogo';
+import ThemeToggle from './ThemeToggle';
 
 const links = [
   ['Resume Builder', '/templates/resume'],
@@ -52,9 +54,7 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <div className="nav-inner">
-        <Link to="/" className="wordmark" aria-label="Devfolio home">
-          devfolio<span>.</span>
-        </Link>
+        <BrandLogo />
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(([label, to]) => (
             <NavLink
@@ -67,7 +67,10 @@ export default function Navbar() {
             </NavLink>
           ))}
         </nav>
-        <div className="nav-actions">{accountLinks}</div>
+        <div className="nav-actions">
+          <ThemeToggle />
+          {accountLinks}
+        </div>
         <button
           type="button"
           className="menu-toggle"
@@ -97,6 +100,9 @@ export default function Navbar() {
               <Link to="/signup" onClick={() => setOpen(false)}>Get Started</Link>
             </>
           )}
+          <div style={{ padding: '10px 2px' }}>
+            <ThemeToggle />
+          </div>
         </nav>
       )}
     </header>

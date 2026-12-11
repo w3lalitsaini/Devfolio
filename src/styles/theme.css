@@ -1,0 +1,236 @@
+/* Brand logo & Theme Toggle */
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.brand-dot {
+  color: var(--green);
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 11px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--green);
+}
+
+.theme-toggle-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+/* Dark Theme Semantic Tokens */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #edf2ee;
+  --muted: #9eaca3;
+  --canvas: #111513;
+  --paper: #191f1c;
+  --surface-tint: #151b18;
+  --surface-warm: #1d2420;
+  --line: #29332d;
+  --border-strong: #37453d;
+  --green: #38b283;
+  --green-deep: #2b946c;
+  --green-soft: #183328;
+  --danger: #f07b6e;
+  --danger-bg: #2f1b19;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='dark'] .site-header {
+  background: rgba(17, 21, 19, 0.92);
+  border-bottom-color: var(--line);
+}
+
+[data-theme='dark'] .nav-link,
+[data-theme='dark'] .nav-login,
+[data-theme='dark'] .mobile-nav a {
+  color: #b7c4bc;
+}
+
+[data-theme='dark'] .mobile-nav,
+[data-theme='dark'] .menu-toggle {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+[data-theme='dark'] .site-footer {
+  background: #0d110f;
+  border-top-color: var(--line);
+}
+
+[data-theme='dark'] .footer-bottom {
+  border-top-color: var(--line);
+}
+
+[data-theme='dark'] .footer-column a {
+  color: #a6b4ab;
+}
+
+[data-theme='dark'] .footer-custom-callout,
+[data-theme='dark'] .feature-item,
+[data-theme='dark'] .audience-card,
+[data-theme='dark'] .why-card,
+[data-theme='dark'] .plan-card,
+[data-theme='dark'] .account-card,
+[data-theme='dark'] .service-card,
+[data-theme='dark'] .process-step,
+[data-theme='dark'] .custom-dev-identity,
+[data-theme='dark'] .inquiry-form-card,
+[data-theme='dark'] .home-custom-banner,
+[data-theme='dark'] .demo-card,
+[data-theme='dark'] .template-card,
+[data-theme='dark'] .saved-portfolio-card,
+[data-theme='dark'] .new-portfolio-card,
+[data-theme='dark'] .editor-fields,
+[data-theme='dark'] .editor-section-nav,
+[data-theme='dark'] .admin-create-form,
+[data-theme='dark'] .admin-table-wrap,
+[data-theme='dark'] .admin-stat-grid article,
+[data-theme='dark'] .hero-product-frame,
+[data-theme='dark'] .showcase-visual-card,
+[data-theme='dark'] .template-modal,
+[data-theme='dark'] .template-modal-header {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+[data-theme='dark'] .home-band-white {
+  background: #141917;
+}
+
+[data-theme='dark'] .home-band-tinted {
+  background: #0f1311;
+}
+
+[data-theme='dark'] .hero-frame-bar,
+[data-theme='dark'] .showcase-visual-header,
+[data-theme='dark'] .admin-table th {
+  background: #141917;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+[data-theme='dark'] .hero-frame-tabs,
+[data-theme='dark'] .gallery-type-switch,
+[data-theme='dark'] .editor-type-switch,
+[data-theme='dark'] .editor-mobile-toggle {
+  background: #111513;
+  border-color: var(--line);
+}
+
+[data-theme='dark'] .hero-frame-tabs button.active,
+[data-theme='dark'] .gallery-type-switch button.active,
+[data-theme='dark'] .editor-type-switch button.active,
+[data-theme='dark'] .editor-mobile-toggle button.active {
+  background: var(--paper);
+  color: var(--green);
+}
+
+[data-theme='dark'] .editor-preview,
+[data-theme='dark'] .template-modal-body,
+[data-theme='dark'] .demo-thumb-box,
+[data-theme='dark'] .showcase-visual-viewport {
+  background: #111513;
+}
+
+[data-theme='dark'] .auth-form input,
+[data-theme='dark'] .contact-form input,
+[data-theme='dark'] .contact-form textarea,
+[data-theme='dark'] .inquiry-field input,
+[data-theme='dark'] .inquiry-field select,
+[data-theme='dark'] .inquiry-field textarea,
+[data-theme='dark'] .editor-field input,
+[data-theme='dark'] .editor-field textarea,
+[data-theme='dark'] .gallery-search input,
+[data-theme='dark'] .gallery-select,
+[data-theme='dark'] .admin-table-toolbar input,
+[data-theme='dark'] .admin-create-fields input,
+[data-theme='dark'] .admin-create-fields select,
+[data-theme='dark'] .admin-table select,
+[data-theme='dark'] .admin-inline-title,
+[data-theme='dark'] .filter-pill,
+[data-theme='dark'] .preview-btn-outline,
+[data-theme='dark'] .editor-template-chip,
+[data-theme='dark'] .order-btn,
+[data-theme='dark'] .secondary-action,
+[data-theme='dark'] .cancel-action,
+[data-theme='dark'] .zoom-action,
+[data-theme='dark'] .theme-customizer,
+[data-theme='dark'] .editor-writing-guide {
+  background: #141a17;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+[data-theme='dark'] .filter-pill.active,
+[data-theme='dark'] .editor-template-chip.active {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+[data-theme='dark'] .filter-pill.active {
+  background: var(--green);
+  color: #0b1611;
+}
+
+[data-theme='dark'] .editor-section-nav a {
+  background: #141a17;
+  color: #b7c4bc;
+}
+
+[data-theme='dark'] .editor-field,
+[data-theme='dark'] .auth-form label,
+[data-theme='dark'] .inquiry-field,
+[data-theme='dark'] .hero-sublist,
+[data-theme='dark'] .showcase-list {
+  color: #c5d1c9;
+}
+
+[data-theme='dark'] .admin-table td {
+  border-bottom-color: var(--line);
+  color: #c5d1c9;
+}
+
+[data-theme='dark'] .custom-dev-tags span {
+  background: #141a17;
+  border-color: var(--line);
+  color: #c5d1c9;
+}
+
+[data-theme='dark'] .add-entry {
+  background: var(--green-soft);
+  border-color: var(--border-strong);
+  color: var(--green);
+}
+
+/* Keep A4 resume paper true white for accurate print/PDF preview */
+.resume-paper {
+  background: #ffffff !important;
+  color: #171b18 !important;
+}
