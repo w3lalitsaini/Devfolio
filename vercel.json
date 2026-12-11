@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/p/:slug",
+      "destination": "/api/portfolio-meta?slug=:slug"
+    },
+    {
       "source": "/:path*",
       "destination": "/index.html"
     }

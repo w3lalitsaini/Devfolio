@@ -1,20 +1,24 @@
 # Devfolio — Testing Report
 
-## Automated Checks Executed
-1. **Backend Syntax Checks (`node --check`)**:
-   - `Backend/src/models/Inquiry.js`: Passed
-   - `Backend/src/validation/inquiry.js`: Passed
-   - `Backend/src/routes/public.js`: Passed
-   - `Backend/src/routes/admin.js`: Passed
-   - `Backend/src/validation/portfolioContent.js`: Passed
-2. **Backend Unit & Security Regression Tests (`npm --prefix Backend test`)**:
-   - Result: **7 passed, 0 failed, 0 skipped** (`node --test`)
-   - Covers: image signature validation, spoofed MIME rejection, Razorpay captured payment verification, payment idempotency, nested portfolio content validation, theme accent validation, and custom website inquiry validation.
-3. **Frontend Linter (`npm --prefix Frontend run lint`)**:
-   - Result: **Passed** (`eslint .`, 0 errors/warnings)
-4. **Frontend Production Build (`npm --prefix Frontend run build`)**:
-   - Result: **Passed** (`vite build`, 301 modules transformed, code-split chunks generated)
+## 1. Backend Automated Tests (`npm --prefix Backend test`)
+- **Command**: `node --test`
+- **Result**: **11 passed, 0 failed, 0 skipped**
+- **Coverage**:
+  - `tests/security.test.js`: Image magic-byte signature validation, spoofed MIME rejection, Razorpay payment verification & idempotency, nested `portfolioContent` & `theme.accent` validation, custom website `inquirySchema` validation.
+  - `tests/phases.test.js`: Auth & Email OTP lifecycle (signup, duplicate signup `409`, unverified signin `403`, invalid/expired OTP `400`, valid verify, wrong password `401`, forgot/reset password with `sessionVersion` bump, signout `204`, unauthorized `401`), Razorpay sandbox order creation/verify/amount mismatch/webhook signature/idempotency, Cloudinary upload validation & user-scoped folder, and portfolio ownership `404`.
 
-## Blocked / Not Executed in This Environment
-- **Live Browser E2E & Responsive Inspection**: Blocked because Chrome remote debugging (`DevToolsActivePort`) was not running on the host machine.
-- **Live MongoDB / Email / Razorpay / Cloudinary Integration**: Not executed against live production credentials (per safety rules: no live charges, no real emails, no production DB mutations).
+## 2. Frontend Unit & Component Tests (`npm --prefix Frontend test`)
+- **Command**: `vitest run`
+- **Result**: **6 passed, 0 failed** (2 test files)
+- **Coverage**:
+  - `src/test/seo-meta.test.js`: `injectPortfolioMeta` crawler HTML injection (title, description, canonical, OG, Twitter, JSON-LD, XSS escaping, 404 `noindex`).
+  - `src/test/components.test.jsx`: `Navbar` navigation links, `Footer` Lalit Saini portfolio & custom website links, `TemplatesPage` filtering/search/preview modal, `CustomWebsiteDevelopment` validation & submission.
+
+## 3. Frontend Browser E2E & Responsive Verification (`npm --prefix Frontend run test:e2e`)
+- **Command**: `playwright test` (against `vite preview` with isolated in-memory API mocks)
+- **Result**: **1 passed (20 journeys + responsive overflow + zero page/console errors)**
+- **Verified**: Homepage hero tabs, Header/Footer links, Templates filters/search/modal, Resume Builder editing/switching/PDF export button, Website Builder accent color/save/publish, Public `/p/:slug` rendering & metadata, Custom Website Development inquiry validation & submission, Admin Inquiries tab & status update, Logout & protected `/dashboard` redirect, and 1440px / 375px / 320px zero horizontal overflow.
+
+## 4. Lint & Production Build
+- `npm --prefix Frontend run lint`: **0 errors**
+- `npm --prefix Frontend run build`: **Passed** (`vite build`)
