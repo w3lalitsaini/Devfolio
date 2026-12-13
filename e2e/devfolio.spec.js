@@ -137,6 +137,7 @@ test.describe('Devfolio E2E Production Verification', () => {
 
     const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(desktopOverflow).toBe(false);
+    await expect(page.locator('.menu-toggle')).toBeHidden();
 
     // 1b. Light/Dark theme toggle works
     await page.getByRole('button', { name: /Theme:/i }).click();
