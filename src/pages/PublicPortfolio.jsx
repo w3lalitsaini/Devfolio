@@ -9,6 +9,10 @@ export default function PublicPortfolio() {
   const [portfolio, setPortfolio] = useState(null);
   const [error, setError] = useState('');
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [slug]);
+
+  useEffect(() => {
     let cancelled = false;
     api(`/public/${encodeURIComponent(slug)}`).then(({ portfolio: item }) => { if (!cancelled) setPortfolio(item); }).catch(err => { if (!cancelled) setError(err.message); });
     return () => { cancelled = true; };
